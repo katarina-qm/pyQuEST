@@ -1,5 +1,5 @@
 cmake>=3.18
 Cython>=3
 numpy>=2
-scikit-build
+scikit-build<1
 toml
