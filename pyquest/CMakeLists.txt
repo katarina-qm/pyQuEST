@@ -54,8 +54,9 @@ foreach(cy_target ${CY_TARGETS})
     unset(CMAKE_MESSAGE_LOG_LEVEL)
     target_include_directories(${cy_target} PUBLIC ${NumPy_INCLUDE_DIRS})
     target_link_libraries(${cy_target} QuEST quest_error.h)
-    target_link_libraries(${cy_target} QuEST m)
-
+    if (NOT WIN32)
+        target_link_libraries(${cy_target} m)
+    endif()
     # Cython <3.0 uses an old numpy API which causes numpy to raise a warning.
     # We can't do anything about the API version, so we just silence that warning
     # by setting NPY_NO_DEPRECATED_API to 0.
